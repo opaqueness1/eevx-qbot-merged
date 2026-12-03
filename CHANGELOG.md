@@ -1,5 +1,29 @@
 # Changelog
 
+## v0.1.49 — Level-up rewards claimed with the Eevx HUD on top (2026-12-03)
+- The agent detected `Niantic.Holoholo.UI.LevelUpV3GuiController` every ~0.5s and logged
+  `level-up rewards queued … phase=primary ticks=0 step=0` forever without pressing
+  **Claim rewards**, stalling the run at the level-up screen. `Vp()` rejected the controller
+  because its top-GUI guard requires `get_IsTopGui()==true`, and the Eevx floating HUD window
+  (our own `SYSTEM_ALERT_WINDOW` overlay) sits above the game, so the level-up is never `IsTopGui`.
+- Exempted `level-up-rewards` from the `get_IsTopGui` requirement in `Vp()`, alongside the
+  existing `professor-conversation`, `potion-revive-tutorial` and `team-selection` exemptions.
+  Fields (`levelUpSummaryScreen` 0x128, `levelUpRewardsScreen` 0x130) present on 0.439.0.
+- `Vo()` could not find `Niantic.Holoholo.UI.PgoButton` in `holo-game.dll` (it also lives in
+  `holo-game-ui`), so the Claim button lookup logged `couldn't find class …PgoButton` and never
+  clicked. `Vo()` now resolves `PgoButton` from `holo-game-ui` (then `holo-game`, `holo-game-audio`).
+- Runtime manifest hashes/sizes refreshed; `agent.download.path` follows `runtime/residents/<agent.sha256>.gz`;
+  release id bumped `-r6`→`-r7`.
+- Dev APK: `Eevx-qbot-merged-v0.1.49-dev.apk` (versionCode 2001490)
+- Dev SHA-256: `e311099f15dfa81a858ad40c5b4cf6575dc0ce9517b7a8747ac958e6b617af02`
+- Verified on VMOS X10G (0.439.0) with a low-level account (opsinx6): agent active
+  (`releaseId …-r7`); on level-up the log shows `phase=primary → close` and
+  `level-up rewards claim invoked` with no `PgoButton` error; run continues past the level-up.
+- Approved for prod 2026-12-03.
+- APK (prod): `Eevx-qbot-merged-v0.1.49.apk`
+- SHA-256: `ddebaa517718c9f4505748b0991aeecc885af7f45e49d3531d6bc835fc05f5b1`
+- Release: `v0.1.49`
+
 ## v0.1.48 — Quit prompt suppression binds on 0.437/0.439 (2026-11-28)
 - The quit-prompt hook still targeted the literal `MapRootState.vxi`, which does not exist on
   0.439.0; the version map entry (`vxi` -> `ytp`) is only consulted for reviewed builds, so the

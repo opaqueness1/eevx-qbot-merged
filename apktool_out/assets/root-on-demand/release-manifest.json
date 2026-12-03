@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "releaseId": "frida-17.16.4-agent-3.4.427-cumulative-stock-431c444d9f992a5c-game437r32-r5",
+  "releaseId": "frida-17.16.4-agent-3.4.427-cumulative-stock-431c444d9f992a5c-game437r32-r7",
   "backend": "root_on_demand",
   "supportedScenarios": [
     "stamp_rally",
@@ -38,18 +38,18 @@
   "agent": {
     "asset": "root-on-demand/agent.js",
     "version": "3.4.427-cumulative",
-    "sha256": "354ee05bd041abc6b0a927941c1cc87e06156a7ccf0565b4583c5cbccdb25059",
-    "size": 3469685,
+    "sha256": "5ad6f31e1dcada80b8a1bdc1caa31cf0bac88dbd674d16409e7c2e4164078bca",
+    "size": 3469824,
     "download": {
-      "path": "runtime/residents/354ee05bd041abc6b0a927941c1cc87e06156a7ccf0565b4583c5cbccdb25059.gz",
+      "path": "runtime/residents/5ad6f31e1dcada80b8a1bdc1caa31cf0bac88dbd674d16409e7c2e4164078bca.gz",
       "encoding": "gzip",
-      "sha256": "3bfc9fe2419de5e03a08b894a178382663d20aea5f298b203b6c9e7b28470610",
-      "size": 933252
+      "sha256": "17c05d05f70ddaa6b58966115fd74f551c4fd04830845c4f9afd540bc5b3a2e2",
+      "size": 933316
     },
-    "residentSha256": "14404e58076c9fc7feb6fd97404cc345c8d333fffcd409b22f42cd0c364c3fad",
-    "residentSize": 1786708,
-    "residentSourceSha256": "b9c6a944cf48a2c3b26e046eb87f63d077e95f8cbda2f8890147084488fc0c47",
-    "residentSourceSize": 1786666,
+    "residentSha256": "17c05d05f70ddaa6b58966115fd74f551c4fd04830845c4f9afd540bc5b3a2e2",
+    "residentSize": 933316,
+    "residentSourceSha256": "5ad6f31e1dcada80b8a1bdc1caa31cf0bac88dbd674d16409e7c2e4164078bca",
+    "residentSourceSize": 3469824,
     "residentSourceLineCount": 211,
     "buildProfile": "frida-compile-compress-no-source-maps-v3",
     "scenarioCatalogDigest": "sha256:c41ca9144e78032bea1e2f3fb1f4a2c9bab4c6480bcb06fcbb17518497974627",
@@ -64,13 +64,13 @@
   "agentGadget": {
     "asset": "root-on-demand/agent-gadget.js",
     "version": "3.4.427-cumulative",
-    "sha256": "162408cedcf289247a26fb022bb414a57279a4e9eb7305235583321f8f88758b",
-    "size": 3470510,
+    "sha256": "0dbee42a59c61f88f61409bdc376efb5c3f1039e0dbfe20003a1acfd3abaf103",
+    "size": 3470649,
     "download": {
-      "path": "runtime/residents/647435115520a1a29997449fc8230f3da21657a4c3165fcb25f149edf6892d04.gz",
+      "path": "runtime/residents/0dbee42a59c61f88f61409bdc376efb5c3f1039e0dbfe20003a1acfd3abaf103.gz",
       "encoding": "gzip",
-      "sha256": "ff41de7c761f341e6f01980f8878cbe77c9ae73927a87d13884461f5e3371e4a",
-      "size": 930922
+      "sha256": "a0b9ce1c3a2620d5d8b23d39af8a0821c9c3d4ebb89cada511526cb2b0fc6f8f",
+      "size": 933569
     }
   },
   "transport": {
@@ -106,8 +106,8 @@
       }
     },
     "agentGadget": {
-      "sha256": "162408cedcf289247a26fb022bb414a57279a4e9eb7305235583321f8f88758b",
-      "size": 3470510
+      "sha256": "0dbee42a59c61f88f61409bdc376efb5c3f1039e0dbfe20003a1acfd3abaf103",
+      "size": 3470649
     }
   }
 }
