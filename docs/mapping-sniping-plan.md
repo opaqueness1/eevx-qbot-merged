@@ -167,6 +167,24 @@ Determines how current the feed is per area.
 - So N fallback candidates ≈ N × ~10 s. Feed pass usually covers most, so fallback
   is only for gaps — inherently slower, acceptable.
 
+### 5c. Worker capacity and scaling (Lunala)
+
+- **Lunala has no hard cap on workers or devices** (unlike Cosmog's free-tier
+  limits). Practical guidance: **≤ ~16 workers per device** by default; up to
+  **32** with a custom plan from Sylvie (Cosmog/Lunala author).
+- Therefore **sweep interval can be driven down by adding workers**:
+  `sweep_interval ≈ max(30 min, cells × delay / workers_in_area)` — with 4–8
+  workers per 3 km area, a sweep drops well under the 30-min gate and supports
+  larger or more numerous areas.
+- **Account supply is the real constraint, not worker slots.** Plan (in progress):
+  1. Finish the **PTC generator** project.
+  2. Buy **Outlook email accounts** → generate **PTC accounts** from them.
+  3. Run accounts through **Dragonite's leveler/route tool**.
+  4. Once an account reaches **level 31**, it is eligible to **begin scanning**.
+- Once the PTC pipeline is producing level-31 accounts, scale workers upward to
+  tighten freshness / cover more areas. Until then, size areas around the small
+  current worker pool.
+
 ---
 
 ## 6. Configuration knobs (proposed)
@@ -220,6 +238,9 @@ Determines how current the feed is per area.
 4. PvP: enable via `exactIvs` first (no code) or add `pvpRank` filter now?
 5. Whether feed pass should also verify on encounter (it does, via actualIvs vs
    feedIvs) or trust fresh feed (probably verify — cheap safety).
+6. Worker ramp plan: how many level-31 accounts to target once the PTC generator +
+   Dragonite leveler pipeline is producing, and how to allocate workers across
+   areas (≤16/device default, up to 32 with a Sylvie custom plan).
 
 ---
 
@@ -233,3 +254,7 @@ Determines how current the feed is per area.
 - **PvP**: future; slot via `exactIvs` now or a `pvpRank` filter later.
 - **Sweep**: feed freshness target ≤30 min (1 worker ~17 min/3 km; 2 workers safe);
   in-game fallback ~5–15 s/candidate; 3 km max per sweep.
+- **Workers**: Lunala has no hard worker/device cap (≤16/device default, up to 32
+  with a Sylvie custom plan). Real constraint is account supply — PTC generator →
+  Outlook emails → PTC accounts → Dragonite leveler → level 31 → scanning; scale
+  workers as accounts come online.
